@@ -25,11 +25,11 @@ add_action('wp_enqueue_scripts', function () {
 }, 20);
 
 add_action('wp_head', function () {
-    foreach (['plus-jakarta-sans-latin-var', 'fraunces-600-latin'] as $font) {
+    foreach (['nunito-latin-var', 'fredoka-latin-var'] as $font) {
         echo '<link rel="preload" href="' . esc_url(get_stylesheet_directory_uri() . "/assets/fonts/$font.woff2") . '" as="font" type="font/woff2" crossorigin>' . "\n";
     }
     echo '<link rel="icon" href="' . esc_url(get_stylesheet_directory_uri() . '/assets/media/favicon.png') . '" type="image/png">' . "\n";
-    echo '<meta name="theme-color" content="#FAF7F2">' . "\n";
+    echo '<meta name="theme-color" content="#FFC93C">' . "\n";
 }, 1);
 
 // Remove emoji scripts (performance).

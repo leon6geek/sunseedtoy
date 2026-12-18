@@ -8,10 +8,10 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<a class="screen-reader-text" href="#main">Skip to content</a>
+<a class="screen-reader-text skip-link" href="#main">Skip to content</a>
 <div class="topbar">
   <div class="wrap">
-    <span><b>Chenghai, Shantou · factory-direct</b> · BSCI · SQP · WCA · TÜV Rheinland tested</span>
+    <span>Meet us at <b><?php echo esc_html($t['name']); ?></b> · Booth <?php echo esc_html($t['booth']); ?> · 11-14 January · <a href="<?php echo esc_url(home_url('/trade-shows/')); ?>">Book a meeting</a></span>
     <span><a href="mailto:<?php echo esc_attr($c['email']); ?>"><?php echo esc_html($c['email']); ?></a><?php if ($c['whatsapp']): ?> · <a class="hl" href="https://wa.me/<?php echo esc_attr(preg_replace('/\D/', '', $c['whatsapp'])); ?>">WhatsApp <?php echo esc_html($c['whatsapp']); ?></a><?php endif; ?></span>
   </div>
 </div>
@@ -25,8 +25,8 @@
       <?php endforeach; ?>
     </nav>
     <div class="head-cta">
-      <a href="<?php echo esc_url(home_url('/inquiry/')); ?>" class="btn btn-ghost btn-sm hide-sm">Request sample</a>
-      <a href="<?php echo esc_url(home_url('/inquiry/')); ?>" class="cart-link btn btn-green btn-sm">RFQ cart · <span data-cart-count>0</span></a>
+      <a href="<?php echo esc_url(home_url('/inquiry/')); ?>" class="cart-link btn btn-calm btn-sm hide-sm">Inquiry list · <span data-cart-count>0</span></a>
+      <a href="<?php echo esc_url(home_url('/inquiry/#quote')); ?>" class="btn btn-primary btn-sm">Get a quote</a>
     </div>
   </div>
 </header>

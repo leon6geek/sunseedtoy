@@ -1,39 +1,43 @@
-/* Design tokens: the only place colors, fonts, radii and shadows are defined. Direction "E · Warm Tactile" (Ricky, 2026-12-18). See DESIGN_THEME.md. */
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-600-italic-latin.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans-latin-var.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+/* Design tokens: the only place colors, fonts, radii and shadows are defined.
+   Direction "G · Sunny Pop" (Ricky, 2026-12-18): playful on products, calm on the frame. See DESIGN_THEME.md. */
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka-latin-var.woff2") format("woff2"); font-weight: 500 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito-latin-var.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
 :root {
   /* surfaces */
-  --bg: #FAF7F2;          /* cream page ground */
-  --bg-alt: #F3EDE3;      /* sand bands */
-  --white: #FFFFFF;       /* cards */
-  --frame: #F6F1E9;       /* product photo frames */
-  --line: #E9E1D6;        /* warm hairline */
+  --bg: #FFFBF2;           /* cream page */
+  --bg-alt: #FFF1D6;       /* apricot bands, footer */
+  --white: #FFFFFF;
+  --frame: #FFF6E3;        /* product photo frame */
+  --line: #E6DCCB;         /* calm frame hairline */
+  --field-line: #CDBFA9;   /* inputs */
   /* brand */
-  --primary: #E08E26;     /* honey amber CTA */
-  --on-primary: #241F1B;
-  --primary-text: #A8620C;/* amber for small text and links */
-  --primary-soft: #FFF4E2;
-  --secondary: #2D5A43;   /* forest green: RFQ cart, filters, trust band */
-  --secondary-soft: #E6EFE9;
+  --sun: #FFC93C;          /* hero field, accents on dark */
+  --primary: #FF5A36;      /* coral: the only CTA colour (ink text) */
+  --primary-hover: #FF7150;
+  --on-primary: #3B2314;
+  --lime: #8DC63F;         /* dots, OEM card */
+  --lime-soft: #EAF6DA;
+  --lime-ink: #3E6B12;     /* tick marks */
+  --accent-text: #C4421B;  /* eyebrows, small coral text (passes contrast) */
+  --focus: #2F7CF6;
+  /* category frame tints */
+  --tint-1: #FFE3EC; --tint-2: #DFF4FF; --tint-3: #FFF2CC; --tint-4: #EAF6DA; --tint-5: #F0E6FF;
   /* text */
-  --ink: #241F1B;         /* espresso */
-  --muted: #6B6259;       /* taupe */
-  /* dark areas */
-  --dark-bg: #1F2A24;
-  --dark-line: #34433A;
-  --on-dark: #E9E1D6;
-  --on-dark-muted: #A9B5AD;
-  --on-dark-accent: #F3B661;
+  --ink: #3B2314;          /* chocolate */
+  --muted: #6B5443;
+  --on-dark: #FFE9C7;
   /* type */
-  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Fredoka", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* shape */
-  --radius: 24px;         /* cards */
-  --radius-frame: 18px;   /* image frames */
-  --radius-hero: 32px;
-  --radius-field: 14px;
-  --shadow-float: 0 18px 36px -12px rgba(36, 31, 27, .18);
-  --max: 1200px;
+  --sticker-border: 2.5px solid var(--ink);
+  --sticker-shadow: 6px 6px 0 var(--ink);
+  --btn-shadow: 4px 4px 0 var(--ink);
+  --radius-sticker: 28px;  /* product + category cards */
+  --radius: 20px;          /* calm cards */
+  --radius-frame: 20px;
+  --radius-big: 32px;
+  --radius-field: 12px;
+  --max: 1240px;
   font-family: var(--font-body);
 }

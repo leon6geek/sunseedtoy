@@ -2,7 +2,7 @@
 global $wp_query; $all = $wp_query->posts; ?>
 <section class="wrap" style="padding-bottom:40px">
   <h1>All wholesale products</h1>
-  <p class="lead">Filter by category or search by item number. Click <b>+ Add to RFQ</b> on anything you like, then send one request for all of them.</p>
+  <p class="lead">Filter by category or search by item number. Click <b>+ Add to inquiry</b> on anything you like, then send one request for all of them.</p>
   <div class="filters" role="group" aria-label="Filter by category">
     <button class="on" data-f="all">All (<?php echo count($all); ?>)</button>
     <?php foreach (sunseed_categories() as $slug => $cat): $t = get_term_by('slug', $slug, 'sunseed_cat'); ?>

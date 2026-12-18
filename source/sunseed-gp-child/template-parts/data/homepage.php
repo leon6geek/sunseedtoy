@@ -2,10 +2,24 @@
 defined('ABSPATH') || exit;
 // Home page modules. Personas and pain points: see docs/strategy.md section 1.
 return [
-    'hero' => ['home/doll-girl.webp', 'home/squishy-buns.webp', 'home/plush-pumpkin.webp'],
+    'hero' => [
+        ['home/squishy-buns.webp', 'Squishy bun dumplings, item 8732'],
+        ['home/doll-girl.webp', 'Child hugging a Baby Sweet Love baby doll'],
+        ['home/squishy-cubes.webp', 'Maltose squish cubes, item 8668'],
+        ['home/plush-pumpkin.webp', 'Pumpkin plush cutting set'],
+    ],
+    // Feature chips on the home category cards, keyed by sunseed_cat slug.
+    'category_chips' => [
+        'squishy-stress-toys' => ['ASMR crunchy', 'Slow-rising', 'Light-up'],
+        'slime-sand-diy' => ['Starter + refill', 'STEM', 'Gift sets'],
+        'plush-toys' => ['Touch sensor', 'Music', 'Role-play'],
+        'baby-dolls' => ['Own brand', 'Playsets', '9-12.5 in'],
+        'fashion-dolls' => ['13-17 in', '14-16 cm mini', 'Window box'],
+    ],
+    'featured_home' => ['8732', '8790', '8668', 'T328', 'T512', 'T202', '8805', 'T566'],
     'mosaic' => ['products/8732-1.webp', 'products/8668-1.webp', 'products/t512-1.webp', 'products/t328-1.webp', 'products/8790-1.webp', 'products/8805-1.webp'],
     'featured' => ['8732', '8790', '8668', 'T328', 'T512', 'T202', '8805', 'T566', 'BSL-STR', '91071', '3050', '8731'],
-    'seasonal' => ['8683', '8741', '8805'],
+    'seasonal' => ['8683' => 'Easter', '8741' => 'Valentine', '8805' => 'Christmas'],
     'personas' => [
         ['title' => 'Importers & distributors',
          'pain' => 'You need a real factory, not a trader; documents that clear customs; and stable quality on every re-order.',
@@ -29,7 +43,7 @@ return [
                      'Mix-and-match orders across the squishy and slime ranges']],
     ],
     'steps' => [
-        ['Shortlist', 'Add items to your RFQ cart or download a catalog and send item numbers.'],
+        ['Shortlist', 'Add items to your inquiry list or download a catalog and send item numbers.'],
         ['Quotation', 'We reply within one business day with prices, MOQ, carton data and lead time.'],
         ['Samples & testing', 'Approve samples, packaging and the test standards your market requires.'],
         ['Production & shipping', 'Mass production with inspection, then shipment under your agreed terms.'],

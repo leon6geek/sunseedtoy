@@ -6,7 +6,7 @@ $faqs = [
   ['q' => "What is the item number of the {$p['name']}?", 'a' => $p['kind'] === 'series'
       ? "{$p['name']} is the Sunseed Toys {$p['sku']} series. Individual item numbers are printed on the catalog pages shown on this page" . ($p['catalog'] ? " and in the {$p['catalog']['label']}." : '.')
       : "The Sunseed Toys item number is {$p['sku']}."],
-  ['q' => "How do I get the wholesale price for {$p['sku']}?", 'a' => "Add {$p['sku']} to your RFQ cart with your target quantity and destination market, or email {$c['email']}. Sunseed replies within {$c['reply_promise']} with price, MOQ, carton data and lead time."],
+  ['q' => "How do I get the wholesale price for {$p['sku']}?", 'a' => "Add {$p['sku']} to your inquiry list with your target quantity and destination market, or email {$c['email']}. Sunseed replies within {$c['reply_promise']} with price, MOQ, carton data and lead time."],
   ['q' => 'Is private label or custom packaging available?', 'a' => 'Private label packaging, custom assortments and display formats can be discussed for volume orders. Mention it in your inquiry.'],
 ];
 // Product schema without Offer / rating (inquiry-based B2B, no public price).
@@ -39,7 +39,7 @@ $first = $p['images'][0] ?? null;
         <label for="qty" style="font-weight:800;display:block;margin-bottom:6px">Target quantity (pcs or cartons)</label>
         <div class="row">
           <input id="qty" class="qty" type="text" inputmode="numeric" placeholder="e.g. 3,000">
-          <button class="btn btn-primary" data-add data-label="Add to RFQ cart" data-qty="#qty" data-sku="<?php echo esc_attr($p['sku']); ?>" data-name="<?php echo esc_attr($p['name']); ?>" data-url="<?php echo esc_url($p['url']); ?>" data-img="<?php echo esc_url($first ? wp_get_attachment_image_url($first['id'], 'thumbnail') : ''); ?>">Add to RFQ cart</button>
+          <button class="btn btn-primary" data-add data-label="Add to inquiry list" data-qty="#qty" data-sku="<?php echo esc_attr($p['sku']); ?>" data-name="<?php echo esc_attr($p['name']); ?>" data-url="<?php echo esc_url($p['url']); ?>" data-img="<?php echo esc_url($first ? wp_get_attachment_image_url($first['id'], 'thumbnail') : ''); ?>">Add to inquiry list</button>
         </div>
         <p class="buy-note">Free quotation · Reply within <?php echo esc_html($c['reply_promise']); ?> · Price, MOQ, carton data & lead time</p>
       </div>

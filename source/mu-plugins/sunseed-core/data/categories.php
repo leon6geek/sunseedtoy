@@ -248,7 +248,7 @@ return [
                 'pages' => 15,
             ],
         ],
-        'cover' => 'home/fashion-2.webp',
+        'cover' => 'home/fashion-row.webp',
         'faqs' => [
             [
                 'q' => 'Which fashion doll sizes are available?',

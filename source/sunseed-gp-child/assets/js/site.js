@@ -9,7 +9,7 @@
     document.querySelectorAll('[data-add]').forEach(function (b) {
       var on = read().some(function (i) { return i.sku === b.dataset.sku; });
       b.classList.toggle('added', on);
-      b.textContent = on ? '✓ In RFQ cart' : (b.dataset.label || '+ Add to RFQ');
+      b.textContent = on ? '✓ In inquiry list' : (b.dataset.label || '+ Add to inquiry');
     });
   }
   function toast() { var t = document.getElementById('toast'); if (!t) return; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1400); }
@@ -49,18 +49,25 @@
     var s = document.querySelector('.filters .search'); if (s) s.addEventListener('input', function (e) { q = e.target.value.toLowerCase().trim(); apply(); });
   }
 
-  // Inquiry page: render list into table and hidden field
-  var body = document.getElementById('cart-body');
-  if (body) {
+  // Inquiry form (home page and /inquiry/): hidden items field + summary; /inquiry/ also draws the editable list.
+  var form = document.getElementById('inq-form');
+  if (form) {
     var field = document.getElementById('items-field');
-    var sync = function () { field.value = read().map(function (i) { return i.sku + ' - ' + i.name + (i.qty ? ' x ' + i.qty : ''); }).join('\n'); };
+    var sync = function () {
+      var list = read();
+      field.value = list.map(function (i) { return i.sku + ' - ' + i.name + (i.qty ? ' x ' + i.qty : ''); }).join('\n');
+      document.querySelectorAll('[data-cart-summary]').forEach(function (el) { el.textContent = list.length ? list.length + (list.length > 1 ? ' items' : ' item') + ' (' + list.map(function (i) { return i.sku; }).join(', ') + ')' : 'no items yet'; });
+    };
+    var body = document.getElementById('cart-body');
     var draw = function () {
+      sync();
+      if (!body) return;
       var list = read();
       document.getElementById('cart-empty').style.display = list.length ? 'none' : '';
       body.innerHTML = '';
       list.forEach(function (it, i) {
         var tr = document.createElement('tr');
-        tr.innerHTML = '<td><img alt="" width="56" height="56"></td><td><a></a><br><small></small></td><td><input class="qty" style="width:100px" placeholder="Qty" aria-label="Quantity"></td><td><button class="add-btn" type="button" aria-label="Remove">✕</button></td>';
+        tr.innerHTML = '<td><img alt="" width="56" height="56"></td><td><a></a><br><small></small></td><td><input placeholder="Qty" aria-label="Quantity"></td><td><button class="add-btn" type="button" aria-label="Remove">✕</button></td>';
         if (it.img) tr.querySelector('img').src = it.img;
         var a = tr.querySelector('a'); a.textContent = it.name; a.href = it.url;
         tr.querySelector('small').textContent = it.sku;
@@ -69,10 +76,10 @@
         tr.querySelector('button').addEventListener('click', function () { var l = read(); l.splice(i, 1); save(l); draw(); });
         body.appendChild(tr);
       });
-      sync();
     };
     draw();
-    document.getElementById('inq-form').addEventListener('submit', function () {
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-add]')) setTimeout(sync, 0); });
+    form.addEventListener('submit', function () {
       sync();
       if (window.gtag) gtag('event', 'generate_lead', { items: read().length });
       localStorage.removeItem(KEY);

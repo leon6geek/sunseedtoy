@@ -1,24 +1,22 @@
-# Design theme: E · Warm Tactile
+# Design theme: G · Sunny Pop (B2B-restrained)
 
-Chosen by Ricky on 2026-12-18 from the homepage concepts (mockup: branch `claude/project-thread-xx5q2l`, `design-concepts/E-WarmTactile.dc.html`).
+Chosen by Ricky on 2026-12-18. Mockup: branch `claude/project-thread-xx5q2l`, `design-concepts/G-SunnyPopFull.dc.html` (commit e7890ff); screenshots in the project folder `site-redesign/style-concepts/G-sunny-pop-full-*.png`.
 
-Warm cream ground, editorial serif headings, honey amber CTAs, forest-green actions (RFQ cart, filters, trust band), white cards with warm hairlines. White-background product photos sit in sand frames (`.fr`) with `mix-blend-mode: multiply`.
+**Rule: playful on products, calm on the frame.**
+- Stickers (`.card-sticker`: 2.5px ink border, radius 28, 6px 6px 0 hard shadow) only on the hero photos and stats, category cards, product cards and seasonal cards.
+- Everything else (trust strip, personas, steps, FAQ, forms) is white or cream with a 1px `--line` border, radius 20, no hard shadow (`.card`).
+- Coral `--primary` with ink text is the only CTA colour (`.btn-primary`). Secondary buttons are white with an ink border (`.btn-ghost`, or `.btn-calm` in the header).
+- Footer is light apricot; the dark ink panel is used only for the trade-fair block, the quote contact panel and the CTA band.
+- No scroll-reveal or marquee animation.
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` / `--bg-alt` | #FAF7F2 / #F3EDE3 | cream page, sand bands |
-| `--frame` / `--line` | #F6F1E9 / #E9E1D6 | photo frames, hairlines |
-| `--primary` / `--on-primary` | #E08E26 / #241F1B | amber CTA with dark text |
-| `--primary-text` | #A8620C | amber for small text and links (passes contrast) |
-| `--secondary` / `--secondary-soft` | #2D5A43 / #E6EFE9 | forest green actions, trust band |
-| `--ink` / `--muted` | #241F1B / #6B6259 | espresso text, taupe |
-| `--dark-bg` | #1F2A24 | footer |
-| Fonts | Fraunces 600 (+ italic accent) / Plus Jakarta Sans 400-800 | headings / body 16px |
-| Radius | card 24, frame 18, hero 32, field 14, buttons 999 | |
-| Shadow | only floating badges: `--shadow-float` | |
+| Token | Value |
+|---|---|
+| `--sun` | #FFC93C hero field |
+| `--primary` / `--on-primary` | #FF5A36 coral / #3B2314 |
+| `--lime` / `--lime-soft` / `--lime-ink` | #8DC63F / #EAF6DA / #3E6B12 (dots, ticks, OEM card) |
+| `--ink` / `--muted` / `--accent-text` | #3B2314 / #6B5443 / #C4421B (eyebrows) |
+| `--bg` / `--bg-alt` / `--frame` / `--line` / `--field-line` | #FFFBF2 / #FFF1D6 / #FFF6E3 / #E6DCCB / #CDBFA9 |
+| `--tint-1..5` | #FFE3EC #DFF4FF #FFF2CC #EAF6DA #F0E6FF (category frames) |
+| Fonts | Fredoka 500-700 headings, Nunito 400-900 body 16px (self-hosted, preloaded) |
 
-Rules:
-- Every color, radius, shadow and font family is a custom property in `tokens.css`; no hex values elsewhere (one hover shade in `components.css` excepted).
-- Fonts are self-hosted in `assets/fonts/` and preloaded in `functions.php`.
-- Load order: tokens → base → chrome → components → pages. GeneratePress's own stylesheet is dequeued on our templates.
-- Lifestyle photos for hero and category covers live in `media/images/home/` (crops from Ricky's catalogs).
+Every color, radius, shadow and font is a custom property in `tokens.css`. Load order: tokens → base → chrome → components → pages. Lifestyle photos for the hero and category covers are in `media/images/home/` (crops from Ricky's catalogs).
