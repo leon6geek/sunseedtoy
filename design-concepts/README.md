@@ -32,3 +32,13 @@ Bold e-commerce energy for Amazon/TikTok sellers: electric blue and hot pink, he
 - Radius: card 20px, button 14px, big CTA block 28px, tag 8px · No borders, no shadows
 
 All four use only real facts from the materials (104+ items, 35 series, 3 brands, certs, HKTDC 1A-E28, Emma Lam). Product photos are crops from Ricky's catalog images.
+
+## E · Warm Tactile (Ricky's chosen direction, 2026-12-18)
+From Ricky's own design file, rebuilt with real Sunseed photos and facts. Warm cream ground, editorial serif, honey amber CTAs, forest-green actions, white cards with warm hairlines; white-background product photos sit in sand frames with mix-blend-mode: multiply.
+- --c-bg #FAF7F2 (cream) · --c-bg-alt #F3EDE3 (sand) · --c-card #FFFFFF · --c-frame #F6F1E9 · --c-line #E9E1D6
+- --c-primary #E08E26 (honey amber CTA; text on it #241F1B) · --c-primary-text #A8620C (amber for small text, passes contrast)
+- --c-secondary #2D5A43 (forest green: RFQ cart, filters, trust band) · tint #E6EFE9
+- --c-ink #241F1B (espresso) · --c-muted #6B6259 (taupe) · footer #1F2A24
+- Fonts: Fraunces 600 (headings, italic amber accent word in hero) + Plus Jakarta Sans 400–800 (body 16px)
+- Radius: card 24px, image frame 18px, hero frame 32px, form fields 14px, buttons/chips 999px · Border 1px #E9E1D6 · Shadow only on floating badge: 0 18px 36px -12px rgba(36,31,27,.18)
+- Facts taken from Ricky's file that are new to us: Chenghai, Shantou address (6F, Building 11, Jintai Road) and phone/WhatsApp +86 138 2586 6130. Left out: the two customer reviews, MOQ 300, 10+ years, 50+ countries, free warehousing, CPSIA/CE, Summer Toys category (not in our materials; confirm before using).
