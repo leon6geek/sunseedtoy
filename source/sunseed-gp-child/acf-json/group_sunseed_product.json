@@ -1,0 +1,108 @@
+{
+  "key": "group_sunseed_product",
+  "title": "Product data",
+  "fields": [
+    {
+      "key": "field_sunseed_sku",
+      "label": "Item number / series code",
+      "name": "sku",
+      "type": "text",
+      "instructions": "As printed on catalog and packaging, e.g. 8732 or T512.",
+      "required": 1
+    },
+    {
+      "key": "field_sunseed_kind",
+      "label": "Type",
+      "name": "product_kind",
+      "type": "select",
+      "instructions": "",
+      "required": 0,
+      "choices": {
+        "item": "Single item (has product photos)",
+        "series": "Catalog series (images are catalog pages)"
+      },
+      "default_value": "item",
+      "return_format": "value"
+    },
+    {
+      "key": "field_sunseed_specs",
+      "label": "Specifications",
+      "name": "specs",
+      "type": "textarea",
+      "instructions": "One fact per line: sizes, pack count, display box, carton size, qty/carton. Only facts from packaging or catalog.",
+      "required": 0,
+      "rows": 6,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sunseed_highlights",
+      "label": "Why buyers choose it",
+      "name": "highlights",
+      "type": "textarea",
+      "instructions": "One selling point per line.",
+      "required": 0,
+      "rows": 4,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sunseed_gallery",
+      "label": "Gallery image IDs",
+      "name": "gallery_ids",
+      "type": "text",
+      "instructions": "Comma-separated media IDs in display order. First image = main image and OG image.",
+      "required": 0
+    },
+    {
+      "key": "field_sunseed_catfile",
+      "label": "Catalog PDF",
+      "name": "catalog_file",
+      "type": "file",
+      "instructions": "",
+      "required": 0,
+      "return_format": "id",
+      "library": "all",
+      "mime_types": "pdf"
+    },
+    {
+      "key": "field_sunseed_catlabel",
+      "label": "Catalog label",
+      "name": "catalog_label",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_sunseed_seo_title",
+      "label": "SEO title (optional)",
+      "name": "seo_title",
+      "type": "text",
+      "instructions": "Leave empty to use: Name + item no. + Wholesale. Keep under 60 characters.",
+      "required": 0
+    },
+    {
+      "key": "field_sunseed_seo_desc",
+      "label": "Meta description (optional)",
+      "name": "seo_description",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "rows": 2,
+      "new_lines": ""
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "sunseed_product"
+      }
+    ]
+  ],
+  "position": "acf_after_title",
+  "style": "default",
+  "label_placement": "top",
+  "active": true,
+  "show_in_rest": 1,
+  "modified": 1797593803
+}

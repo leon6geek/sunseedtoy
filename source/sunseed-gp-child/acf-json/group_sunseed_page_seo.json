@@ -1,0 +1,63 @@
+{
+  "key": "group_sunseed_page_seo",
+  "title": "SEO",
+  "fields": [
+    {
+      "key": "field_sunseed_p_seo_title",
+      "label": "SEO title (optional)",
+      "name": "seo_title",
+      "type": "text",
+      "instructions": "",
+      "required": 0
+    },
+    {
+      "key": "field_sunseed_p_seo_desc",
+      "label": "Meta description",
+      "name": "seo_description",
+      "type": "textarea",
+      "instructions": "",
+      "required": 0,
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sunseed_p_summary",
+      "label": "Short answer (guides)",
+      "name": "summary",
+      "type": "textarea",
+      "instructions": "Shown at the top of guides as the direct answer for AI search.",
+      "required": 0,
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sunseed_p_noindex",
+      "label": "Hide from search engines",
+      "name": "noindex",
+      "type": "true_false",
+      "instructions": "",
+      "required": 0,
+      "ui": 1
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "page"
+      }
+    ],
+    [
+      {
+        "param": "post_type",
+        "operator": "==",
+        "value": "post"
+      }
+    ]
+  ],
+  "position": "side",
+  "active": true,
+  "show_in_rest": 1,
+  "modified": 1797593803
+}

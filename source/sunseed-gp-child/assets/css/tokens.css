@@ -1,0 +1,27 @@
+/* Design tokens: the only place colors, fonts, radii and widths are defined. See DESIGN_THEME.md. */
+@font-face { font-family: "Nunito"; src: url("../fonts/nunito-latin-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+:root {
+  --green: #6cbf1a;
+  --green-dark: #3f7f06;
+  --orange: #f26b1d;
+  --purple: #4b1e78;
+  --purple-2: #7b3fc4;
+  --ink: #1d1530;
+  --muted: #5d5770;
+  --line: #e9e4f2;
+  --bg-soft: #f8f5fd;
+  --yellow: #ffd23f;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(40, 20, 80, .08);
+  --max: 1200px;
+  --white: #fff;
+  --note-bg: #fffbe8;
+  --glow: #ffe7a3;
+  --lilac: #f4ecff;
+  --on-purple-muted: #e6dcf7;
+  --dark-bg: #170f28;
+  --dark-line: #2d2245;
+  --on-dark: #cfc6e2;
+  --on-dark-muted: #9a90b3;
+  font-family: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }

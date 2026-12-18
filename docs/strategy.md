@@ -41,11 +41,15 @@
 - [ ] 标准 MOQ、打样政策、交期、付款方式（FAQ 现在写的是“报价时确认”）
 - [ ] 能否对外说“可提供 EN71 / ASTM 报告”和“可贴牌”
 - [ ] Walmart 关系的准确说法（供应商？合作过？）
-- [ ] 表单接收方式（Formspree / Web3Forms / 企业邮箱），填到 `company.formEndpoint`
-- [ ] 现网托管位置和域名 DNS
+- [ ] 询盘通知收件邮箱（wp-config 里的 `SUNSEED_INQUIRY_TO`，默认 emma@sunseedtoy.com）和发信方式（SMTP 插件或主机邮件）
+- [ ] 现网 WordPress 主机、staging 地址、PHP 版本、是否已装 GeneratePress / SEO 插件（新站由 sunseed-core 统一输出 SEO，需停用其他 SEO 插件的 meta/schema 输出）
 - [ ] 版权风险：14-18 寸娃娃目录第 11-12 页的公主款（类似迪士尼角色）已从网站和下载 PDF 中移除；捏捏乐目录里 8726 款（球星卡通形象）没有上架为产品页，但还在原版 squeeze 目录 PDF 里，需要决定是否保留
 
-## 6. 后续建议
+## 6. 技术架构（2026-12-18 改为 WordPress）
+
+WordPress + 官方 GeneratePress 父主题 + 自有子主题 `sunseed-gp-child`；内容模型、公司事实、SEO/GEO、询盘处理放在 mu-plugin `sunseed-core`，换主题不丢数据和 SEO。详见 `README.md`、`AGENTS.md`、`docs/IA_LOCK.md`。旧的 Astro 静态版保留在 commit 3172100。
+
+## 7. 后续建议
 
 1. 接入 Google Search Console、Bing Webmaster、GA4。
 2. 增加西班牙语、俄语、阿拉伯语版本（hreflang），对应已有的拉美、俄语区、中东客户。
