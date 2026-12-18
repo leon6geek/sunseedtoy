@@ -1,0 +1,125 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { categoryBySlug } from '../../../data/categories';
+import { company } from '../../../data/company';
+import { products, productUrl, type Product } from '../../../lib/products';
+import { breadcrumbLd, faqLd, abs } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { category: p.category, slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Product };
+const c = categoryBySlug[p.category];
+const url = productUrl(p);
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: c.name, url: `/products/${c.slug}/` },
+  { name: p.name, url },
+];
+const same = products.filter((x) => x.category === p.category && x.sku !== p.sku);
+const idx = products.indexOf(p);
+const related = [...same.slice(Math.max(0, same.findIndex((x) => products.indexOf(x) > idx) - 2)), ...same].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4);
+
+const brand = p.category === 'baby-dolls' ? 'Baby Sweet Love' : 'Sunseed Toys';
+const faqs = [
+  { q: `What is the item number of the ${p.name}?`, a: p.kind === 'series' ? `${p.name} is the Sunseed Toys ${p.sku} series. Individual item numbers are printed on the catalog pages shown on this page and in the ${p.catalog?.label}.` : `The Sunseed Toys item number is ${p.sku}.` },
+  { q: `How do I get the wholesale price for ${p.sku}?`, a: `Add ${p.sku} to your inquiry list with your target quantity and destination market, or email ${company.email}. Sunseed replies within ${company.replyPromise} with price, MOQ, carton data and lead time.` },
+  { q: 'Is private label or custom packaging available?', a: 'Private label packaging, custom assortments and display formats can be discussed for volume orders. Mention it in your inquiry.' },
+];
+const ld = [
+  breadcrumbLd(crumbs),
+  faqLd(faqs),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    sku: p.sku,
+    mpn: p.sku,
+    url: abs(url),
+    image: p.images.map((i) => abs(i.src)),
+    description: `${p.description} ${p.specs.join('. ')}.`,
+    category: c.name,
+    brand: { '@type': 'Brand', name: brand },
+    manufacturer: { '@id': `${company.url}/#org` },
+    additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: 'Specification', value: s })),
+  },
+];
+const metaDesc = `${p.name} (${p.sku}) wholesale from Sunseed Toys. ${p.specs.slice(0, 2).join('; ')}. Factory-direct price, MOQ and carton data on request.`.slice(0, 300);
+---
+<Base title={`${p.name} ${p.kind === 'item' ? p.sku + ' ' : ''}Wholesale | Sunseed Toys`} description={metaDesc} image={p.images[0]?.src} jsonld={ld} type="product">
+  <Breadcrumbs items={crumbs} />
+  <section class="wrap" style="padding-bottom:30px">
+    <div class="pdp">
+      <div class="gallery">
+        <img id="main-img" class={`main-img ${p.kind === 'series' ? 'wide' : ''}`} src={p.images[0].src} alt={p.images[0].alt} width="1200" height={p.kind === 'series' ? 900 : 1200} fetchpriority="high" />
+        {p.images.length > 1 && (
+          <div class="thumbs">
+            {p.images.map((im, i) => (
+              <button class={i === 0 ? 'active' : ''} data-src={im.src} data-alt={im.alt} aria-label={`View image ${i + 1}`}><img src={im.thumb} alt="" width="74" height="74" loading="lazy" /></button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div>
+        <span class="tag">{c.name}</span>
+        <h1 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-top:10px">{p.name}</h1>
+        <p style="color:var(--muted);font-weight:700">{p.kind === 'series' ? 'Series' : 'Item no.'} {p.sku} · Brand: {brand}</p>
+        <p>{p.description}</p>
+
+        <div class="buy-box">
+          <label for="qty" style="font-weight:800;display:block;margin-bottom:6px">Target quantity (pcs or cartons)</label>
+          <div class="row">
+            <input id="qty" class="qty" type="text" inputmode="numeric" placeholder="e.g. 3,000" />
+            <button class="btn btn-primary" data-add data-label="Add to inquiry list" data-qty="#qty" data-sku={p.sku} data-name={p.name} data-url={url} data-img={p.images[0].thumb}>Add to inquiry list</button>
+          </div>
+          <p style="margin:10px 0 0;font-size:.88rem;color:var(--muted)">Free quotation · Reply within {company.replyPromise} · Price, MOQ, carton data & lead time</p>
+        </div>
+
+        <h2 style="font-size:1.25rem">Key specifications</h2>
+        <table class="specs">
+          <tbody>
+            <tr><th>{p.kind === 'series' ? 'Series' : 'Item number'}</th><td>{p.sku}</td></tr>
+            <tr><th>Category</th><td><a href={`/products/${c.slug}/`}>{c.name}</a></td></tr>
+            {p.specs.map((s, i) => <tr><th>{i === 0 ? 'Details' : ''}</th><td>{s}</td></tr>)}
+            <tr><th>Customization</th><td>Private label packaging and assortments on request</td></tr>
+          </tbody>
+        </table>
+
+        <h2 style="font-size:1.25rem">Why buyers choose it</h2>
+        <ul class="check-list">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+        {p.catalog && <p><a class="btn btn-ghost btn-sm" href={p.catalog.file} download>⬇ Download {p.catalog.label} (PDF)</a></p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap" style="max-width:860px">
+      <h2>Buying {p.name} wholesale</h2>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>More {c.name.toLowerCase()}</h2>
+        <div class="grid g4">{related.map((r) => <ProductCard p={r} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+
+  <script is:inline>
+    document.querySelectorAll('.thumbs button').forEach(function (b) {
+      b.onclick = function () {
+        var m = document.getElementById('main-img'); m.src = b.dataset.src; m.alt = b.dataset.alt;
+        document.querySelectorAll('.thumbs button').forEach(function (x) { x.classList.remove('active'); }); b.classList.add('active');
+      };
+    });
+  </script>
+</Base>

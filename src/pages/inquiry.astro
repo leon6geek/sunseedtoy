@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { company } from '../data/company';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Inquiry', url: '/inquiry/' }];
+---
+<Base title="Request a Wholesale Quote | Sunseed Toys" description="Send your inquiry list to Sunseed Toys and get prices, MOQ, carton data and lead time within one business day." noindex>
+  <Breadcrumbs items={crumbs} />
+  <section class="wrap" style="padding-bottom:40px">
+    <h1>Request a wholesale quote</h1>
+    <p class="lead">Review your inquiry list, add quantities, and tell us a little about your business. {company.salesContact} and the sales team reply within {company.replyPromise}.</p>
+    <div class="grid g2" style="align-items:start;margin-top:24px">
+      <div class="card">
+        <h2 style="font-size:1.3rem">Your inquiry list</h2>
+        <table class="cart-table"><tbody id="cart-body"></tbody></table>
+        <p id="cart-empty" style="color:var(--muted)">Your list is empty. <a href="/products/">Browse products</a> and click “+ Add to inquiry”, or just describe what you need in the form.</p>
+      </div>
+      <form class="inquiry card" id="inq-form">
+        <label>Name *<input name="name" required autocomplete="name" /></label>
+        <label>Company *<input name="company" required autocomplete="organization" /></label>
+        <label>Business email *<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Country / market *<input name="country" required autocomplete="country-name" /></label>
+        <label>You are a…
+          <select name="buyer_type">
+            <option>Importer / distributor</option>
+            <option>Retail chain / hypermarket</option>
+            <option>Amazon / e-commerce seller</option>
+            <option>Gift / dollar / party store</option>
+            <option>Promotional / corporate buyer</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Annual toy purchase volume
+          <select name="volume">
+            <option>Not sure yet</option>
+            <option>Under 1 container</option>
+            <option>1-5 containers</option>
+            <option>5+ containers</option>
+          </select>
+        </label>
+        <label class="full">Need private label / OEM packaging?
+          <select name="oem"><option>No, standard packaging is fine</option><option>Yes, private label</option><option>Yes, custom product (ODM)</option></select>
+        </label>
+        <label class="full">Message
+          <textarea name="message" rows="5" placeholder="Target quantities, required certifications (EN71, ASTM F963…), packaging needs, delivery date"></textarea>
+        </label>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+        <div class="full"><button class="btn btn-primary" type="submit">Send inquiry</button></div>
+        <p class="full" style="font-size:.85rem;color:var(--muted);margin:0">We only use your details to answer this inquiry.</p>
+      </form>
+    </div>
+  </section>
+  <script is:inline define:vars={{ endpoint: company.formEndpoint, email: company.email }}>
+   document.addEventListener('DOMContentLoaded', function () {
+    function renderCart() {
+      var list = window.sunseedCart.read();
+      var body = document.getElementById('cart-body');
+      document.getElementById('cart-empty').style.display = list.length ? 'none' : '';
+      body.innerHTML = '';
+      list.forEach(function (it, i) {
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td><img alt="" src="' + it.img + '"></td><td><a href="' + it.url + '"></a><br><small></small></td><td><input class="qty" style="width:100px" placeholder="Qty"></td><td><button class="add-btn" type="button">✕</button></td>';
+        tr.querySelector('a').textContent = it.name;
+        tr.querySelector('small').textContent = it.sku;
+        var q = tr.querySelector('input'); q.value = it.qty || '';
+        q.oninput = function () { var l = window.sunseedCart.read(); l[i].qty = q.value; localStorage.setItem('sunseed_inquiry', JSON.stringify(l)); };
+        tr.querySelector('button').onclick = function () { var l = window.sunseedCart.read(); l.splice(i, 1); window.sunseedCart.write(l); renderCart(); };
+        body.appendChild(tr);
+      });
+    }
+    renderCart();
+    document.getElementById('inq-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(e.target);
+      if (fd.get('website')) return;
+      var data = Object.fromEntries(fd.entries());
+      var items = window.sunseedCart.read();
+      data.items = items.map(function (i) { return i.sku + ' - ' + i.name + (i.qty ? ' x ' + i.qty : ''); }).join('\n');
+      if (window.gtag) gtag('event', 'generate_lead', { items: items.length, buyer_type: data.buyer_type });
+      function done() { localStorage.removeItem('sunseed_inquiry'); location.href = '/thank-you/'; }
+      if (endpoint) {
+        fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+          .then(function (r) { if (!r.ok) throw 0; done(); })
+          .catch(function () { alert('Sending failed. Please email ' + email); });
+      } else {
+        var body = Object.keys(data).filter(function (k) { return k !== 'website'; }).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+        location.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Wholesale inquiry from ' + data.company) + '&body=' + encodeURIComponent(body);
+      }
+    });
+   });
+  </script>
+</Base>

@@ -1,0 +1,410 @@
+[
+ {
+  "sku": "BSL-STR",
+  "name": "Baby Doll Strollers & Prams",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   7,
+   9,
+   10
+  ],
+  "specs": "Foldable doll strollers, travel strollers and printed doll prams with 9-12.5 inch Baby Sweet Love dolls; boxed with accessories"
+ },
+ {
+  "sku": "BSL-CRB",
+  "name": "Baby Doll Cribs, Cradles & Rockers",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   6,
+   8,
+   14
+  ],
+  "specs": "Rocking cradles, canopy cribs and unicorn rockers for bedtime pretend play"
+ },
+ {
+  "sku": "BSL-BTH",
+  "name": "Baby Doll Bath Playsets",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   5,
+   13,
+   15,
+   16
+  ],
+  "specs": "Portable doll bathtubs with flowing water, duck bath sets, bath toys and hooded towels"
+ },
+ {
+  "sku": "BSL-FED",
+  "name": "Baby Doll Feeding & High Chair Sets",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   10,
+   11,
+   17
+  ],
+  "specs": "Feeding high chairs, meal sets and dining kits with bottles and tableware"
+ },
+ {
+  "sku": "BSL-DOC",
+  "name": "Doctor Role-Play & Accessory Sets",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   17,
+   18
+  ],
+  "specs": "Doll medical kits, potty training and multi-function accessory sets"
+ },
+ {
+  "sku": "BSL-RID",
+  "name": "Doll Tricycles & Shopping Carts",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   11,
+   12
+  ],
+  "specs": "Hand-push doll tricycles, shopping carts and outdoor role-play sets"
+ },
+ {
+  "sku": "BSL-TWN",
+  "name": "Twin & Triplet Baby Dolls",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   8,
+   13
+  ],
+  "specs": "Twin and triplet baby doll sets for double caregiver play"
+ },
+ {
+  "sku": "BSL-DRS",
+  "name": "Dress-Up & Plush Costume Baby Dolls",
+  "category": "baby-dolls",
+  "catalog": "baby-dolls",
+  "pages": [
+   14,
+   16,
+   18
+  ],
+  "specs": "Baby dolls with fluffy animal costumes, plush hug dolls and outfits"
+ },
+ {
+  "sku": "91098",
+  "name": "33cm Fashion Doll with Extra Outfit (91098 series)",
+  "category": "fashion-dolls",
+  "catalog": "fashion-dolls-14-18-inch",
+  "pages": [
+   1,
+   2
+  ],
+  "specs": "13 inch (33cm) vinyl doll with spare outfit and socks; window box; 10 designs A-J"
+ },
+ {
+  "sku": "91099",
+  "name": "33cm Fashion Doll with Hat & Accessories (91099 series)",
+  "category": "fashion-dolls",
+  "catalog": "fashion-dolls-14-18-inch",
+  "pages": [
+   2,
+   3
+  ],
+  "specs": "13 inch doll with hat, brush, bag accessories; 8+ designs"
+ },
+ {
+  "sku": "91071",
+  "name": "33cm Vintage-Style Fashion Doll (91071 series)",
+  "category": "fashion-dolls",
+  "catalog": "fashion-dolls-14-18-inch",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "specs": "13 inch doll in vintage dresses with bonnets; pink window box; designs A-L"
+ },
+ {
+  "sku": "91072",
+  "name": "38.5cm Fashion Doll (91072 series)",
+  "category": "fashion-dolls",
+  "catalog": "fashion-dolls-14-18-inch",
+  "pages": [
+   6,
+   7
+  ],
+  "specs": "15 inch (38.5cm) doll in seasonal outfits; designs A-H"
+ },
+ {
+  "sku": "91073",
+  "name": "43.5cm Fashion Doll (91073 series)",
+  "category": "fashion-dolls",
+  "catalog": "fashion-dolls-14-18-inch",
+  "pages": [
+   7,
+   8
+  ],
+  "specs": "17 inch (43.5cm) doll; designs A-F"
+ },
+ {
+  "sku": "91016",
+  "name": "33cm Fashion Doll Assortment (91016 series)",
+  "category": "fashion-dolls",
+  "catalog": "fashion-dolls-14-18-inch",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "specs": "13 inch doll in dresses, jumpsuits and knitwear; designs A-N"
+ },
+ {
+  "sku": "91017",
+  "name": "Mini Doll Vehicle Playsets (camper, car, scooter)",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   1,
+   5
+  ],
+  "specs": "14-16cm mini dolls with camper boat, convertible car and scooter (91017, 91023, 91025, 91035)"
+ },
+ {
+  "sku": "91027",
+  "name": "Mini Doll Shop & Pet Care Playsets",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "specs": "Ice cream cart, pet grooming, classroom and pool playsets (91027, 91028, 91029, 91038, 91039)"
+ },
+ {
+  "sku": "91052",
+  "name": "Mini Doll Portable Playhouse",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   3
+  ],
+  "specs": "Compact round playhouse with 14cm doll and furniture (91052-A/B)"
+ },
+ {
+  "sku": "91026",
+  "name": "Mini Doll Family Sets",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "specs": "Family and sibling sets of 14-16cm dolls with pets (91026, 91055)"
+ },
+ {
+  "sku": "91033",
+  "name": "16cm Mini Fashion Dolls (91033 series)",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "specs": "16cm dolls in window boxes and 4-packs; designs 1-12, A-N"
+ },
+ {
+  "sku": "91087",
+  "name": "14cm Mini Dolls with Accessories (91087 series)",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "specs": "14cm boy and girl dolls with themed accessory packs"
+ },
+ {
+  "sku": "91053",
+  "name": "Jointed Mini Dolls with Stand",
+  "category": "fashion-dolls",
+  "catalog": "mini-dolls",
+  "pages": [
+   14,
+   15
+  ],
+  "specs": "13-joint 14cm dolls with display stand, sold boxed or in display trays (91053, 91036, 91037, 91056)"
+ },
+ {
+  "sku": "3050",
+  "name": "Space Theme Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   2,
+   3
+  ],
+  "specs": "14-36 pcs sets with astronaut and rocket molds; 3050, 3050-1/-2/-3/-5/-58"
+ },
+ {
+  "sku": "3051",
+  "name": "Dessert & Ice Cream Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "specs": "Cake, ice cream and cupcake molds; 14-28 pcs; 3051 and 3052 series"
+ },
+ {
+  "sku": "3054",
+  "name": "Castle & Beach Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   7,
+   8
+  ],
+  "specs": "Castle molds, rollers and sand trays; 10-17 pcs; 3054 and 3089 series"
+ },
+ {
+  "sku": "3055",
+  "name": "Ocean Animals Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   9,
+   10
+  ],
+  "specs": "Sea creature molds; 16-30 pcs; 3054-55 and 3055 series"
+ },
+ {
+  "sku": "3056",
+  "name": "Dinosaur Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   11,
+   12
+  ],
+  "specs": "Dinosaur molds; 16-32 pcs; 3056 series"
+ },
+ {
+  "sku": "3057",
+  "name": "Safari Animals Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   13,
+   14
+  ],
+  "specs": "Lion, giraffe and bear molds; 14-19 pcs; 3057 series"
+ },
+ {
+  "sku": "3058",
+  "name": "Letters & Numbers Magic Sand Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   15
+  ],
+  "specs": "Alphabet and number molds; 23-25 pcs; 3058 series"
+ },
+ {
+  "sku": "3088",
+  "name": "Magic Sand Tubs 200g (3/5/9 pack)",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   16
+  ],
+  "specs": "200g magic sand tubs in 3, 5 and 9 packs; never dries out"
+ },
+ {
+  "sku": "3090",
+  "name": "Magic Sand Backpack & Carry Case Sets",
+  "category": "slime-sand-diy",
+  "catalog": "magic-sand",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "specs": "Backpack, suitcase and gift box sets 14-23 pcs; 3090-3115"
+ },
+ {
+  "sku": "SL-TUB",
+  "name": "Slime Tubs & Display Box Assortments",
+  "category": "slime-sand-diy",
+  "catalog": "slime",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "specs": "Glitter, crystal, cloud and fluffy slime in 12-24 pc counter displays"
+ },
+ {
+  "sku": "SL-MUD",
+  "name": "Mud, Clay & Putty Toys",
+  "category": "slime-sand-diy",
+  "catalog": "slime",
+  "pages": [
+   6,
+   9
+  ],
+  "specs": "Squeezy mud, magnetic and bouncing putty and clay assortments"
+ },
+ {
+  "sku": "SL-LAB",
+  "name": "Smart Lab Anatomy Slime Kits",
+  "category": "slime-sand-diy",
+  "catalog": "slime",
+  "pages": [
+   7
+  ],
+  "specs": "STEM slime kits with anatomy skeleton figures"
+ },
+ {
+  "sku": "SL-KIT",
+  "name": "Crazy Slime & DIY Slime Making Kits",
+  "category": "slime-sand-diy",
+  "catalog": "slime",
+  "pages": [
+   8,
+   10,
+   11,
+   12,
+   13
+  ],
+  "specs": "Mix-and-make slime kits with toppings, colors and tools"
+ },
+ {
+  "sku": "SL-EGG",
+  "name": "Slime Eggs & Dinosaur Slime Sets",
+  "category": "slime-sand-diy",
+  "catalog": "slime",
+  "pages": [
+   14,
+   15
+  ],
+  "specs": "Slime eggs, dino figures and themed slime gift sets"
+ }
+]

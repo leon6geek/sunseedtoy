@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { categories } from '../../data/categories';
+import { products } from '../../lib/products';
+import { breadcrumbLd } from '../../lib/seo';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }];
+---
+<Base title="Wholesale Toy Products: Squishy, Magic Sand, Plush & Dolls | Sunseed Toys" description={`Browse ${products.length} Sunseed Toys wholesale items and series: squishy & stress toys, magic sand, slime & DIY kits, plush, baby dolls and fashion dolls. Add items to your inquiry list for a quote.`} jsonld={[breadcrumbLd(crumbs)]}>
+  <Breadcrumbs items={crumbs} />
+  <section class="wrap" style="padding-bottom:40px">
+    <h1>All wholesale products</h1>
+    <p class="lead">Filter by category or search by item number. Click <b>+ Add to inquiry</b> on anything you like, then send one request for all of them.</p>
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button class="on" data-f="all">All ({products.length})</button>
+      {categories.map((c) => <button data-f={c.slug}>{c.name} ({products.filter((p) => p.category === c.slug).length})</button>)}
+      <input class="search" type="search" placeholder="Search item no. or name…" aria-label="Search products" />
+    </div>
+    <div class="grid g4" id="plist">
+      {products.map((p, i) => <ProductCard p={p} eager={i < 8} />)}
+    </div>
+  </section>
+  <CtaBand />
+  <script is:inline>
+    (function () {
+      var f = 'all', q = '';
+      var cards = document.querySelectorAll('#plist .p-card');
+      function apply() { cards.forEach(function (c) { c.style.display = (f === 'all' || c.dataset.cat === f) && c.dataset.search.indexOf(q) >= 0 ? '' : 'none'; }); }
+      document.querySelectorAll('.filters button').forEach(function (b) { b.onclick = function () { document.querySelectorAll('.filters button').forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on'); f = b.dataset.f; apply(); }; });
+      document.querySelector('.search').oninput = function (e) { q = e.target.value.toLowerCase().trim(); apply(); };
+    })();
+  </script>
+</Base>

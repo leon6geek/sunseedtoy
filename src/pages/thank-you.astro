@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { company } from '../data/company';
+---
+<Base title="Thank you | Sunseed Toys" description="Your inquiry has been sent to Sunseed Toys." noindex>
+  <section class="section wrap center">
+    <h1>Thank you, your inquiry is on its way</h1>
+    <p class="lead">{company.salesContact} will reply within {company.replyPromise}. While you wait, download the full catalogs.</p>
+    <a class="btn btn-primary" href="/catalogs/">Download catalogs</a>
+  </section>
+</Base>

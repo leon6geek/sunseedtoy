@@ -1,0 +1,71 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Faq from '../../../components/Faq.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { categories, type Category } from '../../../data/categories';
+import { productsByCategory, productUrl } from '../../../lib/products';
+import { breadcrumbLd, faqLd, abs } from '../../../lib/seo';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const list = productsByCategory(c.slug);
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }, { name: c.name, url: `/products/${c.slug}/` }];
+const ld = [
+  breadcrumbLd(crumbs),
+  faqLd(c.faqs),
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.h1, description: c.metaDescription, url: abs(`/products/${c.slug}/`),
+    mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(productUrl(p)), name: p.name })) } },
+];
+const items = list.filter((p) => p.kind === 'item');
+const series = list.filter((p) => p.kind === 'series');
+---
+<Base title={c.metaTitle} description={c.metaDescription} image={c.cover} jsonld={ld}>
+  <Breadcrumbs items={crumbs} />
+  <section class="wrap">
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <div class="eyebrow">{list.length} items & series · factory-direct</div>
+        <h1>{c.h1}</h1>
+        <div class="answer-box"><p style="margin:0">{c.intro}</p></div>
+        <p><b>Best for:</b> {c.buyers.join(' · ')}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="/inquiry/">Request a quote</a>
+          {c.catalogs.map((k) => <a class="btn btn-ghost btn-sm" href={k.file} download>⬇ {k.label} (PDF)</a>)}
+        </div>
+      </div>
+      <img src={c.cover} alt={`${c.name} wholesale - Sunseed Toys`} width="1200" height="1200" style="border-radius:20px;box-shadow:var(--shadow);max-height:460px;object-fit:contain;background:#fff" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid g3">
+      {c.sellingPoints.map((s) => <div class="card"><h3>{s.title}</h3><p style="margin:0;color:var(--muted)">{s.text}</p></div>)}
+    </div>
+  </section>
+
+  {items.length > 0 && (
+    <section class="wrap" style="padding-bottom:40px">
+      <h2>{c.name}: items</h2>
+      <div class="grid g4">{items.map((p, i) => <ProductCard p={p} eager={i < 4} />)}</div>
+    </section>
+  )}
+  {series.length > 0 && (
+    <section class="wrap" style="padding-bottom:40px">
+      <h2>{c.name}: catalog series</h2>
+      <p class="lead">Each series groups several item numbers. Open a series to see its catalog pages, then add it to your inquiry with the item numbers you want.</p>
+      <div class="grid g4">{series.map((p) => <ProductCard p={p} />)}</div>
+    </section>
+  )}
+
+  <section class="section soft">
+    <div class="wrap" style="max-width:860px">
+      <h2>{c.name} wholesale FAQ</h2>
+      <Faq faqs={c.faqs} open />
+    </div>
+  </section>
+  <CtaBand title={`Need a ${c.name.toLowerCase()} assortment?`} />
+</Base>
