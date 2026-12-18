@@ -1,0 +1,34 @@
+# Sunseed homepage style concepts: design tokens
+
+Four homepage directions for the GeneratePress child theme. Pick one; its tokens map to GP Customizer globals (Colors > Global colors, Typography) and child-theme CSS variables.
+Canvas: https://claude.ai/artifact/JxXVmqZvq59GFurQwEJtk4 · Source: branch claude/project-thread-xx5q2l, folder design-concepts/
+
+## A · Sunny Pop
+Playful sticker look from the logo's sun yellow, lime and chocolate: thick outlines, hard shadows, tilted product cards.
+- --c-primary #FFC93C (sun yellow, hero field) · --c-secondary #8DC63F (lime) · --c-accent #FF5A36 (coral CTA)
+- --c-ink #3B2314 (chocolate text/borders) · --c-bg #FFFBF2 · --c-bg-alt #FFF1D6 · tints #FFE3EC #DFF4FF #FFF2CC #EAF6DA #F0E6FF
+- Fonts: Fredoka 600/700 (headings) + Nunito 400/700/800 (body 17px)
+- Radius: card 28px, button 999px (pill), badge 999px · Border 2.5px ink · Shadow 4–6px 4–6px 0 ink (hard)
+
+## B · Factory Pro
+Clean, data-dense supplier site: graphite and Sunseed orange, item search, spec tables, audit badges.
+- --c-primary #E2580B (orange CTA) · --c-ink #16181D (graphite, dark bands) · --c-muted #5B6170
+- --c-bg #FFFFFF · --c-bg-alt #F4F5F7 · --c-line #E4E6EB · --c-accent-soft #FFF3EB
+- Fonts: Manrope 700/800 (headings) + Inter 400/500/600 (body 16px)
+- Radius: card 8px, button 6px, badge 4px · Border 1px line · No shadows
+
+## C · Boutique Pastel
+Editorial gift-shop feel: blush ground, plum ink, serif headlines and arch-shaped photo frames.
+- --c-primary #B0466B (rose CTA) · --c-ink #3A2A3A (plum, dark band) · --c-muted #6E5A6C
+- --c-bg #FBF3EF (blush) · --c-bg-alt #F2D9E2 (pink) · tints #E7E0F5 #FBE9C9 #DCEBF3 #E3EFD9 · stat accent #F2B8CB
+- Fonts: DM Serif Display 400 (headings) + DM Sans 400/500/700 (body 17px)
+- Radius: arch frame 999px 999px 24px 24px, card 24px, button 999px · No borders, no shadows
+
+## D · Trend Lab
+Bold e-commerce energy for Amazon/TikTok sellers: electric blue and hot pink, heavy type, bento grid, marquee strip.
+- --c-primary #2F35F5 (electric blue) · --c-accent #FF4F9A (hot pink CTA) · --c-ink #14122B (dark band)
+- --c-bg #F3F1FF · tints #FFE15A #FFD6E8 #D9F3FF #E5E1FF · card on dark #22204A
+- Fonts: Archivo 800/900 (headings, -0.02em) + Inter 400/500/600 (body 16px)
+- Radius: card 20px, button 14px, big CTA block 28px, tag 8px · No borders, no shadows
+
+All four use only real facts from the materials (104+ items, 35 series, 3 brands, certs, HKTDC 1A-E28, Emma Lam). Product photos are crops from Ricky's catalog images.
