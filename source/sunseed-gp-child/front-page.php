@@ -8,58 +8,68 @@ $seasonal = sunseed_products_by_sku($h['seasonal']);
 $faqs = array_slice(sunseed_buyer_faqs(), 0, 6);
 sunseed_schema_add(['@type' => 'ItemList', 'name' => 'Featured Sunseed Toys wholesale products', 'itemListElement' => array_map(fn($p, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'url' => get_permalink($p), 'name' => get_the_title($p)], $featured, array_keys($featured))]);
 ?>
-<section class="hero">
+<section class="hero dots">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Factory-direct · OEM & private label · Own brands</div>
-      <h1>Trend-driven toys your customers <span>can't put down</span></h1>
-      <p class="lead">Sunseed Toys manufactures squishy & stress toys, magic sand, slime and DIY kits, interactive plush, baby dolls and fashion dolls for importers, retail chains and online brands. One audited supplier, five categories, retail-ready packaging.</p>
+      <span class="chip chip-dot"><?php echo esc_html($c['legal_name']); ?> · Chenghai direct</span>
+      <h1>Toys your customers can't put down, <em>built for global retail.</em></h1>
+      <p class="lead">Toy manufacturer and brand owner in Chenghai, Shantou. Wholesale squishy &amp; stress toys, slime, magic sand and DIY kits, plush, baby dolls and fashion dolls, with OEM and private label for importers, retail chains and online sellers.</p>
+      <div class="chips"><span class="chip">✓ Mixed containers</span><span class="chip">✓ OEM / private label</span><span class="chip">✓ Quote in <?php echo esc_html($c['reply_promise']); ?></span></div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="<?php echo esc_url(home_url('/inquiry/')); ?>">Get a wholesale quote</a>
         <a class="btn btn-ghost" href="<?php echo esc_url(home_url('/catalogs/')); ?>">Download 2027 catalogs</a>
       </div>
       <div class="hero-proof">
-        <div><b><?php echo (int) ($count - $series); ?>+</b>items online</div>
+        <div><b><?php echo (int) ($count - $series); ?>+</b>items with specs</div>
         <div><b><?php echo (int) $series; ?></b>catalog series</div>
-        <div><b>5</b>categories</div>
+        <div><b>5</b>core categories</div>
         <div><b><?php echo count($c['brands']); ?></b>own brands</div>
       </div>
     </div>
-    <div class="hero-mosaic" aria-hidden="true">
-      <?php foreach ($h['mosaic'] as $i => $m) echo sunseed_img(sunseed_media_id($m), 'card', ['alt' => '', 'loading' => 'eager', 'fetchpriority' => $i < 2 ? 'high' : 'auto']); ?>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <?php echo sunseed_img(sunseed_media_id($h['hero'][0]), 'large', ['class' => 'hero-main', 'alt' => 'Child hugging a Baby Sweet Love baby doll', 'loading' => 'eager', 'fetchpriority' => 'high']); ?>
+        <div class="hero-side">
+          <?php echo sunseed_img(sunseed_media_id($h['hero'][1]), 'card', ['alt' => 'Squishy bun dumplings, item 8732', 'loading' => 'eager']); ?>
+          <?php echo sunseed_img(sunseed_media_id($h['hero'][2]), 'card', ['alt' => 'Pumpkin plush cutting set', 'loading' => 'eager']); ?>
+        </div>
+      </div>
+      <div class="card hero-badge"><span class="tick">✓</span><div><b>Walmart among our retail references</b><small>BSCI · SQP · WCA · TÜV Rheinland</small></div></div>
+      <a class="hero-pill" href="<?php echo esc_url(home_url('/trade-shows/')); ?>">HKTDC booth <?php echo esc_html($t['booth']); ?></a>
     </div>
   </div>
 </section>
-
-<div class="trust" aria-label="Audits and references">
-  <div class="wrap">
-    <?php foreach ($c['retail_references'] as $r): ?><span><?php echo esc_html($r); ?><small>retail reference</small></span><?php endforeach; ?>
-    <?php foreach ($c['certifications'] as $cert): ?><span><?php echo esc_html($cert['name']); ?><small><?php echo esc_html($cert['short']); ?></small></span><?php endforeach; ?>
-  </div>
-</div>
 
 <section class="section">
   <div class="wrap">
-    <div class="center">
-      <div class="eyebrow">Product categories</div>
-      <h2>Five categories, one factory-direct supplier</h2>
-      <p class="lead">Consolidate your toy sourcing. Each category page lists item numbers, sizes and packaging so you can shortlist in minutes.</p>
+    <div class="row-between">
+      <div><div class="eyebrow">Core export lines</div><h2>Five categories, one factory-direct supplier</h2></div>
+      <span class="muted">Mix all five in one container</span>
     </div>
-    <div class="grid g3" style="margin-top:28px">
+    <div class="grid g5" style="margin-top:28px">
       <?php foreach (sunseed_categories() as $slug => $cat): ?>
-        <a class="cat-card" href="<?php echo esc_url(home_url("/products/$slug/")); ?>">
-          <?php echo sunseed_img(sunseed_category_cover_id($slug), 'card', ['alt' => $cat['name'] . ' wholesale from Sunseed Toys']); ?>
-          <div><h3><?php echo esc_html($cat['name']); ?></h3><p><?php echo esc_html($cat['short']); ?></p></div>
+        <a class="card cat-card" href="<?php echo esc_url(home_url("/products/$slug/")); ?>">
+          <div class="fr fr-cover"><?php echo sunseed_img(sunseed_category_cover_id($slug), 'card', ['alt' => $cat['name'] . ' wholesale from Sunseed Toys']); ?></div>
+          <div class="cat-body"><h3><?php echo esc_html($cat['name']); ?></h3><p><?php echo esc_html($cat['short']); ?></p></div>
         </a>
       <?php endforeach; ?>
-      <a class="cat-card oem-card" href="<?php echo esc_url(home_url('/oem-odm/')); ?>">
-        <div><h3>OEM / ODM & private label</h3><p>Your logo, your packaging, your assortment. See how private label works with Sunseed.</p><span class="btn btn-primary btn-sm">How it works →</span></div>
-      </a>
     </div>
   </div>
 </section>
 
-<section class="section soft">
+<section class="section sand">
+  <div class="wrap">
+    <div class="row-between">
+      <div><div class="eyebrow">Wholesale collection</div><h2>Hot sale, factory-direct items</h2><p class="muted">Add items to your RFQ cart and get prices, MOQ and carton data in <?php echo esc_html($c['reply_promise']); ?>.</p></div>
+      <a class="btn btn-ghost btn-sm" href="<?php echo esc_url(home_url('/products/')); ?>">View all products →</a>
+    </div>
+    <div class="grid g4" style="margin-top:22px">
+      <?php foreach ($featured as $i => $p) sunseed_part('product-card', ['post' => $p, 'eager' => $i < 4]); ?>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">Built for how you buy</div>
@@ -78,23 +88,25 @@ sunseed_schema_add(['@type' => 'ItemList', 'name' => 'Featured Sunseed Toys whol
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="row-between">
-      <div><div class="eyebrow">Trending now</div><h2>Best-selling wholesale toys this season</h2></div>
-      <a class="btn btn-ghost btn-sm" href="<?php echo esc_url(home_url('/products/')); ?>">View all products →</a>
-    </div>
-    <div class="grid g4" style="margin-top:22px">
-      <?php foreach ($featured as $i => $p) sunseed_part('product-card', ['post' => $p, 'eager' => $i < 4]); ?>
-    </div>
-  </div>
-</section>
-
 <section class="section soft">
   <div class="wrap">
     <div class="center"><div class="eyebrow">From inquiry to container</div><h2>How ordering works</h2></div>
     <div class="grid g4 steps" style="margin-top:28px">
       <?php foreach ($h['steps'] as [$st, $tx]): ?><div class="step"><h3><?php echo esc_html($st); ?></h3><p><?php echo esc_html($tx); ?></p></div><?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<section class="trust-band">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Trusted by retail buyers</div>
+      <h2>Audited for the world's biggest retailers</h2>
+      <p>Walmart among our retail references; BSCI, SQP and WCA audits, ISO quality system and TÜV Rheinland testing. Meet us at the <?php echo esc_html($t['name']); ?>, <?php echo esc_html($t['dates_label']); ?>, booth <?php echo esc_html($t['booth']); ?>.</p>
+    </div>
+    <div class="trust-grid" aria-label="Audits and references">
+      <?php foreach ($c['retail_references'] as $r): ?><span><?php echo esc_html($r); ?></span><?php endforeach; ?>
+      <?php foreach ($c['certifications'] as $cert): ?><span title="<?php echo esc_attr($cert['short']); ?>"><?php echo esc_html($cert['name']); ?></span><?php endforeach; ?>
     </div>
   </div>
 </section>

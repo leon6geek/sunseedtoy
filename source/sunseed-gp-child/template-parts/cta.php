@@ -1,6 +1,6 @@
 <?php defined('ABSPATH') || exit; $c = sunseed_company();
 $title = $args['title'] ?? 'Get a quotation within one business day';
-$text = $args['text'] ?? 'Add items to your inquiry list or tell us what you are looking for. Our sales team replies with prices, MOQ, carton data and lead time.'; ?>
+$text = $args['text'] ?? 'Add items to your RFQ cart or tell us what you are looking for. Our sales team replies with prices, MOQ, carton data and lead time.'; ?>
 <section class="section">
   <div class="wrap">
     <div class="cta-band">

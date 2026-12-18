@@ -1,8 +1,8 @@
 # Blockers before launch (need Ricky)
 
-- [ ] **Design direction**: pick one of the homepage design options; tokens are placeholders until then.
+- [x] **Design direction**: E · Warm Tactile (2026-12-18).
 - [ ] **Hosting / staging**: current WordPress host, staging URL, PHP version, who can install themes. Credentials go to Ricky's own tools, never to git or chat.
-- [ ] **Contact facts**: full phone / WhatsApp (catalog shows "86 1382586130", one digit short), factory address, founding year.
+- [x] **Contact facts**: phone/WhatsApp +86 138 2586 6130 and office 6F, Building 11, Jintai Road, Chenghai, Shantou (from Ricky's design file). Founding year still open.
 - [ ] **Commercial facts**: MOQ, sample policy, lead time, payment terms.
 - [ ] **Claims**: wording of the Walmart relationship; whether EN71 / ASTM reports and private label can be promised.
 - [ ] **Inquiry email**: recipient (`SUNSEED_INQUIRY_TO`) and SMTP setup so notifications are delivered.

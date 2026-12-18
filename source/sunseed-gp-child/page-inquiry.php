@@ -3,13 +3,13 @@ $err = sanitize_key($_GET['err'] ?? '');
 $msgs = ['missing' => 'Please fill in name, company, a valid email and country.', 'expired' => 'The form expired. Please send it again.', 'rate' => 'Too many requests. Please email us directly.']; ?>
 <section class="wrap" style="padding-bottom:40px">
   <h1>Request a wholesale quote</h1>
-  <p class="lead">Review your inquiry list, add quantities, and tell us a little about your business. <?php echo esc_html($c['sales_contact']); ?> and the sales team reply within <?php echo esc_html($c['reply_promise']); ?>.</p>
+  <p class="lead">Review your RFQ cart, add quantities, and tell us a little about your business. <?php echo esc_html($c['sales_contact']); ?> and the sales team reply within <?php echo esc_html($c['reply_promise']); ?>.</p>
   <?php if (isset($msgs[$err])): ?><p class="notice" role="alert"><?php echo esc_html($msgs[$err]); ?></p><?php endif; ?>
   <div class="grid g2" style="align-items:start;margin-top:24px">
     <div class="card">
-      <h2 class="h-sm">Your inquiry list</h2>
+      <h2 class="h-sm">Your RFQ cart</h2>
       <table class="cart-table"><tbody id="cart-body"></tbody></table>
-      <p id="cart-empty" style="color:var(--muted)">Your list is empty. <a href="<?php echo esc_url(home_url('/products/')); ?>">Browse products</a> and click “+ Add to inquiry”, or just describe what you need in the form.</p>
+      <p id="cart-empty" style="color:var(--muted)">Your list is empty. <a href="<?php echo esc_url(home_url('/products/')); ?>">Browse products</a> and click “+ Add to RFQ”, or just describe what you need in the form.</p>
     </div>
     <form class="inquiry card" id="inq-form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
       <input type="hidden" name="action" value="sunseed_inquiry">

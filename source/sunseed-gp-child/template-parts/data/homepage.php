@@ -2,6 +2,7 @@
 defined('ABSPATH') || exit;
 // Home page modules. Personas and pain points: see docs/strategy.md section 1.
 return [
+    'hero' => ['home/doll-girl.webp', 'home/squishy-buns.webp', 'home/plush-pumpkin.webp'],
     'mosaic' => ['products/8732-1.webp', 'products/8668-1.webp', 'products/t512-1.webp', 'products/t328-1.webp', 'products/8790-1.webp', 'products/8805-1.webp'],
     'featured' => ['8732', '8790', '8668', 'T328', 'T512', 'T202', '8805', 'T566', 'BSL-STR', '91071', '3050', '8731'],
     'seasonal' => ['8683', '8741', '8805'],
@@ -28,7 +29,7 @@ return [
                      'Mix-and-match orders across the squishy and slime ranges']],
     ],
     'steps' => [
-        ['Shortlist', 'Add items to your inquiry list or download a catalog and send item numbers.'],
+        ['Shortlist', 'Add items to your RFQ cart or download a catalog and send item numbers.'],
         ['Quotation', 'We reply within one business day with prices, MOQ, carton data and lead time.'],
         ['Samples & testing', 'Approve samples, packaging and the test standards your market requires.'],
         ['Production & shipping', 'Mass production with inspection, then shipment under your agreed terms.'],

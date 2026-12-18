@@ -15,9 +15,10 @@ function sunseed_company(): array {
         'email'        => 'emma@sunseedtoy.com',
         'sales_contact'=> 'Emma Lam',
         'wechat'       => 'Emma66130',
-        'phone'        => '',   // needs-confirmation: catalog shows "86 1382586130" (one digit short)
-        'whatsapp'     => '',   // needs-confirmation
-        'address'      => '',   // needs-confirmation
+        'phone'        => '+86 138 2586 6130',   // from Ricky's design file 2026-12-18 (catalog print was one digit short)
+        'whatsapp'     => '+86 138 2586 6130',
+        'address'      => '6F, Building 11, Jintai Road, Chenghai, Shantou, Guangdong, China',
+        'address_parts' => ['street' => '6F, Building 11, Jintai Road', 'locality' => 'Chenghai, Shantou', 'region' => 'Guangdong', 'country' => 'CN'],
         'founded'      => '',   // needs-confirmation
         'brands'       => ['Sunseed Toys', 'Baby Sweet Love', 'Fun Star'],
         'certifications' => [

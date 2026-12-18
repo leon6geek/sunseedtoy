@@ -112,6 +112,7 @@ add_action('wp_footer', function () {
         'knowsAbout' => ['squishy toys', 'stress balls', 'magic sand', 'slime', 'DIY toy kits', 'plush toys', 'baby dolls', 'fashion dolls', 'OEM toy manufacturing'],
     ];
     if ($c['phone']) $org['telephone'] = $c['phone'];
+    if (!empty($c['address_parts'])) $org['address'] = ['@type' => 'PostalAddress', 'streetAddress' => $c['address_parts']['street'], 'addressLocality' => $c['address_parts']['locality'], 'addressRegion' => $c['address_parts']['region'], 'addressCountry' => $c['address_parts']['country']];
     $graph = [$org, ['@type' => 'WebSite', '@id' => $home . '#website', 'name' => $c['name'], 'url' => $home, 'publisher' => ['@id' => sunseed_org_id()]]];
     $crumbs = sunseed_breadcrumbs();
     if ($crumbs && !is_404()) {

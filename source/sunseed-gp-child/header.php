@@ -11,8 +11,8 @@
 <a class="screen-reader-text" href="#main">Skip to content</a>
 <div class="topbar">
   <div class="wrap">
-    <span>Factory-direct toy supplier · BSCI · SQP · WCA audited · Reply within <?php echo esc_html($c['reply_promise']); ?></span>
-    <span>Meet us at <a href="<?php echo esc_url(home_url('/trade-shows/')); ?>">HKTDC Toys Fair · Booth <?php echo esc_html($t['booth']); ?> · 11-14 Jan 2027</a></span>
+    <span><b>Chenghai, Shantou · factory-direct</b> · BSCI · SQP · WCA · TÜV Rheinland tested</span>
+    <span><a href="mailto:<?php echo esc_attr($c['email']); ?>"><?php echo esc_html($c['email']); ?></a><?php if ($c['whatsapp']): ?> · <a class="hl" href="https://wa.me/<?php echo esc_attr(preg_replace('/\D/', '', $c['whatsapp'])); ?>">WhatsApp <?php echo esc_html($c['whatsapp']); ?></a><?php endif; ?></span>
   </div>
 </div>
 <header class="site">
@@ -23,8 +23,11 @@
       <?php foreach ($nav['main'] as [$label, $path]): ?>
         <a href="<?php echo esc_url(home_url($path)); ?>"><?php echo esc_html($label); ?></a>
       <?php endforeach; ?>
-      <a href="<?php echo esc_url(home_url('/inquiry/')); ?>" class="cart-link btn btn-primary btn-sm">Inquiry list <span class="cart-count" data-cart-count>0</span></a>
     </nav>
+    <div class="head-cta">
+      <a href="<?php echo esc_url(home_url('/inquiry/')); ?>" class="btn btn-ghost btn-sm hide-sm">Request sample</a>
+      <a href="<?php echo esc_url(home_url('/inquiry/')); ?>" class="cart-link btn btn-green btn-sm">RFQ cart · <span data-cart-count>0</span></a>
+    </div>
   </div>
 </header>
 <?php $crumbs = sunseed_breadcrumbs(); if ($crumbs): ?>

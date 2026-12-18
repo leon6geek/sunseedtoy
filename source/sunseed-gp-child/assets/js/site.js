@@ -9,7 +9,7 @@
     document.querySelectorAll('[data-add]').forEach(function (b) {
       var on = read().some(function (i) { return i.sku === b.dataset.sku; });
       b.classList.toggle('added', on);
-      b.textContent = on ? '✓ In inquiry list' : (b.dataset.label || '+ Add to inquiry');
+      b.textContent = on ? '✓ In RFQ cart' : (b.dataset.label || '+ Add to RFQ');
     });
   }
   function toast() { var t = document.getElementById('toast'); if (!t) return; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1400); }

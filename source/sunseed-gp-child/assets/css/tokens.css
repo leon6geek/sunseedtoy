@@ -1,27 +1,39 @@
-/* Design tokens: the only place colors, fonts, radii and widths are defined. See DESIGN_THEME.md. */
-@font-face { font-family: "Nunito"; src: url("../fonts/nunito-latin-var.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+/* Design tokens: the only place colors, fonts, radii and shadows are defined. Direction "E · Warm Tactile" (Ricky, 2026-12-18). See DESIGN_THEME.md. */
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-600-latin.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces-600-italic-latin.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../fonts/plus-jakarta-sans-latin-var.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
 :root {
-  --green: #6cbf1a;
-  --green-dark: #3f7f06;
-  --orange: #f26b1d;
-  --purple: #4b1e78;
-  --purple-2: #7b3fc4;
-  --ink: #1d1530;
-  --muted: #5d5770;
-  --line: #e9e4f2;
-  --bg-soft: #f8f5fd;
-  --yellow: #ffd23f;
-  --radius: 16px;
-  --shadow: 0 6px 24px rgba(40, 20, 80, .08);
+  /* surfaces */
+  --bg: #FAF7F2;          /* cream page ground */
+  --bg-alt: #F3EDE3;      /* sand bands */
+  --white: #FFFFFF;       /* cards */
+  --frame: #F6F1E9;       /* product photo frames */
+  --line: #E9E1D6;        /* warm hairline */
+  /* brand */
+  --primary: #E08E26;     /* honey amber CTA */
+  --on-primary: #241F1B;
+  --primary-text: #A8620C;/* amber for small text and links */
+  --primary-soft: #FFF4E2;
+  --secondary: #2D5A43;   /* forest green: RFQ cart, filters, trust band */
+  --secondary-soft: #E6EFE9;
+  /* text */
+  --ink: #241F1B;         /* espresso */
+  --muted: #6B6259;       /* taupe */
+  /* dark areas */
+  --dark-bg: #1F2A24;
+  --dark-line: #34433A;
+  --on-dark: #E9E1D6;
+  --on-dark-muted: #A9B5AD;
+  --on-dark-accent: #F3B661;
+  /* type */
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* shape */
+  --radius: 24px;         /* cards */
+  --radius-frame: 18px;   /* image frames */
+  --radius-hero: 32px;
+  --radius-field: 14px;
+  --shadow-float: 0 18px 36px -12px rgba(36, 31, 27, .18);
   --max: 1200px;
-  --white: #fff;
-  --note-bg: #fffbe8;
-  --glow: #ffe7a3;
-  --lilac: #f4ecff;
-  --on-purple-muted: #e6dcf7;
-  --dark-bg: #170f28;
-  --dark-line: #2d2245;
-  --on-dark: #cfc6e2;
-  --on-dark-muted: #9a90b3;
-  font-family: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
+  font-family: var(--font-body);
+}

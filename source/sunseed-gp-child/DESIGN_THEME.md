@@ -1,9 +1,24 @@
-# Design theme
+# Design theme: E · Warm Tactile
 
-**Status: placeholder.** Current colors / radii / shadows in `assets/css/tokens.css` are carried over from the first static draft, which Ricky did not like. A separate design exploration is producing several homepage directions; when Ricky picks one, only `tokens.css` (and, if needed, `chrome.css` / `components.css`) change. Templates and data stay as they are.
+Chosen by Ricky on 2026-12-18 from the homepage concepts (mockup: branch `claude/project-thread-xx5q2l`, `design-concepts/E-WarmTactile.dc.html`).
+
+Warm cream ground, editorial serif headings, honey amber CTAs, forest-green actions (RFQ cart, filters, trust band), white cards with warm hairlines. White-background product photos sit in sand frames (`.fr`) with `mix-blend-mode: multiply`.
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg` / `--bg-alt` | #FAF7F2 / #F3EDE3 | cream page, sand bands |
+| `--frame` / `--line` | #F6F1E9 / #E9E1D6 | photo frames, hairlines |
+| `--primary` / `--on-primary` | #E08E26 / #241F1B | amber CTA with dark text |
+| `--primary-text` | #A8620C | amber for small text and links (passes contrast) |
+| `--secondary` / `--secondary-soft` | #2D5A43 / #E6EFE9 | forest green actions, trust band |
+| `--ink` / `--muted` | #241F1B / #6B6259 | espresso text, taupe |
+| `--dark-bg` | #1F2A24 | footer |
+| Fonts | Fraunces 600 (+ italic accent) / Plus Jakarta Sans 400-800 | headings / body 16px |
+| Radius | card 24, frame 18, hero 32, field 14, buttons 999 | |
+| Shadow | only floating badges: `--shadow-float` | |
 
 Rules:
-- Every color, radius, shadow and font family is a custom property in `tokens.css`; no hex values elsewhere.
-- Font: Nunito variable, self-hosted (`assets/fonts/`), preloaded. Replace the file and `@font-face` if the chosen design uses another face.
+- Every color, radius, shadow and font family is a custom property in `tokens.css`; no hex values elsewhere (one hover shade in `components.css` excepted).
+- Fonts are self-hosted in `assets/fonts/` and preloaded in `functions.php`.
 - Load order: tokens → base → chrome → components → pages. GeneratePress's own stylesheet is dequeued on our templates.
-- Images: WordPress sizes plus `card` (520px). Always output width/height.
+- Lifestyle photos for hero and category covers live in `media/images/home/` (crops from Ricky's catalogs).

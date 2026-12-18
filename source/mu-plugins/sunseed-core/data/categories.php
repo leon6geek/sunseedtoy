@@ -37,7 +37,7 @@ return [
                 'pages' => 25,
             ],
         ],
-        'cover' => 'products/8732-1.webp',
+        'cover' => 'home/squishy-faces.webp',
         'faqs' => [
             [
                 'q' => 'What packaging formats are available for squishy toys?',
@@ -98,7 +98,7 @@ return [
                 'pages' => 5,
             ],
         ],
-        'cover' => 'products/t328-1.webp',
+        'cover' => 'home/magic-sand.webp',
         'faqs' => [
             [
                 'q' => 'Does Sunseed magic sand dry out?',
@@ -149,7 +149,7 @@ return [
                 'pages' => 1,
             ],
         ],
-        'cover' => 'products/t512-1.webp',
+        'cover' => 'home/plush-corn.webp',
         'faqs' => [
             [
                 'q' => 'How does the Sensory Rhythm Piano plush work?',
@@ -196,7 +196,7 @@ return [
                 'pages' => 18,
             ],
         ],
-        'cover' => 'catalog/baby-dolls/p1.webp',
+        'cover' => 'home/doll-bath.webp',
         'faqs' => [
             [
                 'q' => 'What sizes are Baby Sweet Love dolls?',
@@ -248,7 +248,7 @@ return [
                 'pages' => 15,
             ],
         ],
-        'cover' => 'catalog/fashion-dolls-14-18-inch/p1.webp',
+        'cover' => 'home/fashion-2.webp',
         'faqs' => [
             [
                 'q' => 'Which fashion doll sizes are available?',
