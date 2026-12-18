@@ -42,3 +42,10 @@ From Ricky's own design file, rebuilt with real Sunseed photos and facts. Warm c
 - Fonts: Fraunces 600 (headings, italic amber accent word in hero) + Plus Jakarta Sans 400–800 (body 16px)
 - Radius: card 24px, image frame 18px, hero frame 32px, form fields 14px, buttons/chips 999px · Border 1px #E9E1D6 · Shadow only on floating badge: 0 18px 36px -12px rgba(36,31,27,.18)
 - Facts taken from Ricky's file that are new to us: Chenghai, Shantou address (6F, Building 11, Jintai Road) and phone/WhatsApp +86 138 2586 6130. Left out: the two customer reviews, MOQ 300, 10+ years, 50+ countries, free warehousing, CPSIA/CE, Summer Toys category (not in our materials; confirm before using).
+
+## G · Sunny Pop full homepage (A style + F content)
+- Colours: yellow #FFC93C · lime #8DC63F · coral CTA #FF5A36 (ink text) · ink #3B2314 · cream bg #FFFBF2 · apricot #FFF1D6 · body grey-brown #6B5443 · eyebrow #C4421B · on-dark text #FFE9C7
+- Category frame tints: #FFE3EC / #DFF4FF / #FFF2CC / #EAF6DA / #F0E6FF
+- Fonts: Fredoka 600/700 headings, Nunito 400–800 body
+- Shape: card radius 28px, pill buttons 999px, 2.5px ink borders, hard shadow 6px 6px 0 #3B2314 (feature blocks 8px)
+- Content and fixes identical to F (visible labels, no scroll-reveal, buyer stats, WhatsApp + Chenghai address, meta description)
