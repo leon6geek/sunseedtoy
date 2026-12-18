@@ -49,4 +49,5 @@ From Ricky's own design file, rebuilt with real Sunseed photos and facts. Warm c
 - Category frame tints: #FFE3EC / #DFF4FF / #FFF2CC / #EAF6DA / #F0E6FF
 - Fonts: Fredoka 600/700 headings, Nunito 400–800 body
 - Sticker shape (products only): radius 28, 2.5px ink border, 6px 6px 0 #3B2314. Inputs: 1.5px #CDBFA9, radius 12.
+- Footer: apricot #FFF1D6 with ink headings, #6B5443 links, 1px #E6DCCB top line (Ricky disliked the dark brown footer).
 - Content and fixes identical to F.
